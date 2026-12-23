@@ -1,0 +1,12 @@
+{"StartAt":"Flatten","States":{
+ "Flatten":{"Type":"Task","Resource":"arn:aws:states:::glue:startJobRun.sync",
+  "Parameters":{"JobName":"retailx-flatten","Arguments":{
+    "--input_path.$":"$.input_path",
+    "--output_path":"s3://BUCKET/curated/events/",
+    "--reject_path":"s3://BUCKET/quarantine/events/"}},
+  "Catch":[{"ErrorEquals":["States.ALL"],"Next":"Failed"}],"Next":"Verify"},
+ "Verify":{"Type":"Task","Resource":"arn:aws:states:::athena:startQueryExecution.sync",
+  "Parameters":{"QueryString":"SELECT COUNT(*) FROM retailx.fact_sales","WorkGroup":"primary"},
+  "Catch":[{"ErrorEquals":["States.ALL"],"Next":"Failed"}],"End":true},
+ "Failed":{"Type":"Fail","Error":"PipelineFailed"}
+}}

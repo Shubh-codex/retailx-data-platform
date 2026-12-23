@@ -1,0 +1,14 @@
+{"Version":"2012-10-17","Statement":[
+ {"Effect":"Allow","Action":["glue:StartJobRun","glue:GetJobRun","glue:GetJobRuns","glue:BatchStopJobRun"],
+  "Resource":"arn:aws:glue:ap-south-1:ACCOUNT_ID:job/retailx-flatten"},
+ {"Effect":"Allow","Action":["athena:StartQueryExecution","athena:GetQueryExecution","athena:GetQueryResults","athena:StopQueryExecution"],
+  "Resource":"arn:aws:athena:ap-south-1:ACCOUNT_ID:workgroup/primary"},
+ {"Effect":"Allow","Action":["glue:GetDatabase","glue:GetTable","glue:GetPartitions"],
+  "Resource":["arn:aws:glue:ap-south-1:ACCOUNT_ID:catalog","arn:aws:glue:ap-south-1:ACCOUNT_ID:database/retailx",
+   "arn:aws:glue:ap-south-1:ACCOUNT_ID:table/retailx/*"]},
+ {"Effect":"Allow","Action":["s3:GetBucketLocation","s3:ListBucket"],"Resource":"arn:aws:s3:::BUCKET"},
+ {"Effect":"Allow","Action":["s3:GetObject"],"Resource":"arn:aws:s3:::BUCKET/curated/*"},
+ {"Effect":"Allow","Action":["s3:GetObject","s3:PutObject"],"Resource":"arn:aws:s3:::BUCKET/athena/*"},
+ {"Effect":"Allow","Action":["logs:CreateLogDelivery","logs:GetLogDelivery","logs:UpdateLogDelivery","logs:DeleteLogDelivery",
+  "logs:ListLogDeliveries","logs:PutResourcePolicy","logs:DescribeResourcePolicies","logs:DescribeLogGroups"],"Resource":"*"}
+]}
