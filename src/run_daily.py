@@ -2,7 +2,7 @@
 import json, os, subprocess, sys
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(dotenv_path=".env", override=True)
 for script in ("run_pipeline.py", "reconcile.py", "publish.py"):
     subprocess.run([sys.executable, f"src/{script}"], check=True)
 
